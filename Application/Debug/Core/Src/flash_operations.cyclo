@@ -1,0 +1,3 @@
+../Core/Src/flash_operations.c:12:6:flash_read_sector	2
+../Core/Src/flash_operations.c:22:19:flash_erase_sector	1
+../Core/Src/flash_operations.c:40:6:flash_write_sector	2

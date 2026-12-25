@@ -1,0 +1,2 @@
+../Core/Src/bl_ota.c:19:5:check_ota_request	2
+../Core/Src/bl_ota.c:26:6:clear_ota_flag	2
