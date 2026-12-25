@@ -5,15 +5,14 @@
  *      Author: dhrum
  */
 
-
-#include <flash_layout.h>
+#include "flash_layout.h"
 #include "main.h"
 #include "app_ota.h"
 #include "flash_operations.h"
 
-#define OTA_FLAG_START		1
+#define OTA_FLAG_START  1U
 
-uint32_t flash_buffer[5];
+static uint32_t flash_buffer[5];
 
 void enable_ota_request(void)
 {
@@ -22,12 +21,10 @@ void enable_ota_request(void)
     /* Update only first word (ota_flag) */
     flash_buffer[0] = OTA_FLAG_START;
 
-    HAL_FLASH_Unlock();
     if (flash_erase_sector(FLASH_SECTOR_2, 1) == HAL_OK)
     {
-        flash_write_sector(APP_HEADER_START, flash_buffer);
+        (void)flash_write_words(APP_HEADER_START, flash_buffer, 5);
     }
-    HAL_FLASH_Lock();
 
     NVIC_SystemReset();
 }

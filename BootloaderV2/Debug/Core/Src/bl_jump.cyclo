@@ -1,2 +1,2 @@
-../Core/Src/bl_jump.c:17:6:JumpToApplication	1
-../Core/Src/bl_jump.c:45:5:bootloader_is_app_valid	6
+../Core/Src/bl_jump.c:17:6:JumpToApplication	2
+../Core/Src/bl_jump.c:44:5:bootloader_is_app_valid	7

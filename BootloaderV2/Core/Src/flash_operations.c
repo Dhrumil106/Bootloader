@@ -5,17 +5,16 @@
  *      Author: dhrum
  */
 
-
 #include "main.h"
 #include "flash_operations.h"
 
 void flash_read_sector(uint32_t page_start_addr, uint32_t *buffer)
 {
-    uint32_t *flash_ptr = (uint32_t *)page_start_addr;
+    const uint32_t *flash_ptr = (const uint32_t *)page_start_addr;
 
     for (uint32_t i = 0; i < 5; i++)
     {
-    	buffer[i] = flash_ptr[i];
+        buffer[i] = flash_ptr[i];
     }
 }
 
@@ -37,13 +36,22 @@ HAL_StatusTypeDef flash_erase_sector(uint32_t sector, uint32_t nb_sectors)
     return status;
 }
 
-void flash_write_sector(uint32_t page_start_addr, uint32_t *buffer)
+HAL_StatusTypeDef flash_write_words(uint32_t start_addr, const uint32_t *buffer, uint32_t word_count)
 {
-    uint32_t addr = page_start_addr;
+    HAL_StatusTypeDef status = HAL_OK;
+    uint32_t addr = start_addr;
 
-    for (uint32_t i = 0; i < 5; i++)
+    HAL_FLASH_Unlock();
+    for (uint32_t i = 0; i < word_count; i++)
     {
-        HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, addr, buffer[i]);
+        status = HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, addr, buffer[i]);
+        if (status != HAL_OK)
+        {
+            break;
+        }
         addr += 4;
     }
+    HAL_FLASH_Lock();
+
+    return status;
 }

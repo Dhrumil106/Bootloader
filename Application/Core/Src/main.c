@@ -45,7 +45,7 @@
 UART_HandleTypeDef huart1;
 
 /* USER CODE BEGIN PV */
-
+volatile uint8_t ota_requested = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -62,16 +62,17 @@ __attribute__((section(".header"))) const app_header_t app_header =
 {
 		.ota_flag = 0,
 		.magic = 0xABCDEFAB,
-		.size = 10408,
-		.crc = 0x3E3C5AFD,
+		.size = 10452,
+		.crc = 0xAEF3E00A,
 		.version = 0
 };
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
-	uint32_t wait = 10000;
-	while(wait--);
-	enable_ota_request();
+    if (GPIO_Pin == GPIO_PIN_0)
+    {
+        ota_requested = 1;
+    }
 }
 /* USER CODE END 0 */
 
@@ -114,6 +115,13 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+	  if (ota_requested)
+	      {
+	          ota_requested = 0;
+	          enable_ota_request();
+	      }
+
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
