@@ -23,6 +23,7 @@
 /* USER CODE BEGIN Includes */
 #include "bl_jump.h"
 #include "bl_ota.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -99,11 +100,7 @@ int main(void)
 	  HAL_UART_Transmit(&huart1, (uint8_t *)"OTA Requested... Flashing..\r\n", 29, 100);
 	  clear_ota_flag();
 
-	  while(1)
-	  {
-		  HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
-		  HAL_Delay(100);
-	  }
+	  HAL_Delay(3000);
   }
 
 

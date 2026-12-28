@@ -14,6 +14,6 @@
 
 #define APP_START_ADDR 		0x0800C000 // 464KB
 
-#define APP_MAX_SIZW		464*1024
+#define APP_MAX_SIZE		(464U * 1024U)
 
 #endif /* INC_FLASH_LAYOUT_H_ */
