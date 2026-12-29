@@ -1,2 +1,3 @@
-../Core/Src/bl_ota.c:18:5:check_ota_request	2
-../Core/Src/bl_ota.c:28:6:clear_ota_flag	2
+../Core/Src/bl_ota.c:25:5:ota_install_staged	10
+../Core/Src/bl_ota.c:61:5:check_ota_request	2
+../Core/Src/bl_ota.c:71:6:clear_ota_flag	2

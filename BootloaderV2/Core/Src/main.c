@@ -95,12 +95,12 @@ int main(void)
   HAL_Delay(100);
   HAL_UART_Transmit(&huart1, (uint8_t*)"Inside Bootloader \r\n", sizeof("Inside Bootloader \r\n") - 1, 100);
 
-  if(check_ota_request() == 0)
-  {
-	  HAL_UART_Transmit(&huart1, (uint8_t *)"OTA Requested... Flashing..\r\n", 29, 100);
-	  clear_ota_flag();
+  int requested = (check_ota_request() == 0);
 
-	  HAL_Delay(3000);
+  if (requested || bootloader_is_app_valid() != 0)
+  {
+      if (ota_install_staged() == 0) NVIC_SystemReset();
+      if (requested) clear_ota_flag();
   }
 
 

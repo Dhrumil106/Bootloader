@@ -10,6 +10,7 @@
 
 int check_ota_request (void);
 void clear_ota_flag(void);
+int ota_install_staged(void);
 
 
 #endif /* INC_BL_OTA_H_ */

@@ -25,7 +25,8 @@ Core/Src/bl_ota.o: ../Core/Src/bl_ota.c ../Core/Inc/flash_layout.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h \
- ../Core/Inc/flash_operations.h ../Core/Inc/bl_ota.h
+ ../Core/Inc/flash_operations.h ../Core/Inc/bl_ota.h \
+ ../Core/Inc/APP_header.h ../Core/Inc/crc32.h
 ../Core/Inc/flash_layout.h:
 ../Core/Inc/main.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
@@ -56,3 +57,5 @@ Core/Src/bl_ota.o: ../Core/Src/bl_ota.c ../Core/Inc/flash_layout.h \
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:
 ../Core/Inc/flash_operations.h:
 ../Core/Inc/bl_ota.h:
+../Core/Inc/APP_header.h:
+../Core/Inc/crc32.h:

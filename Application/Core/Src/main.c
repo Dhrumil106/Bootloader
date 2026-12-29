@@ -63,7 +63,7 @@ __attribute__((section(".header"))) const app_header_t app_header =
 		.ota_flag = 0,
 		.magic = 0xABCDEFAB,
 		.size = 10452,
-		.crc = 0xAEF3E00A,
+		.crc = 0x67CB0890,
 		.version = 0
 };
 
@@ -126,7 +126,7 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 	  HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_1);
-	  HAL_Delay(500);
+	  HAL_Delay(100);
   }
   /* USER CODE END 3 */
 }
