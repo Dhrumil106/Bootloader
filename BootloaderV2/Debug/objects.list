@@ -1,5 +1,6 @@
 "./Core/Src/bl_jump.o"
 "./Core/Src/bl_ota.o"
+"./Core/Src/bl_uart.o"
 "./Core/Src/crc32.o"
 "./Core/Src/flash_operations.o"
 "./Core/Src/main.o"

@@ -23,6 +23,7 @@
 /* USER CODE BEGIN Includes */
 #include "bl_jump.h"
 #include "bl_ota.h"
+#include "bl_uart.h"
 
 /* USER CODE END Includes */
 
@@ -95,15 +96,23 @@ int main(void)
   HAL_Delay(100);
   HAL_UART_Transmit(&huart1, (uint8_t*)"Inside Bootloader \r\n", sizeof("Inside Bootloader \r\n") - 1, 100);
 
+  // OTA SEQUENCE
   int requested = (check_ota_request() == 0);
 
-  if (requested || bootloader_is_app_valid() != 0)
+  if (requested)
+  {
+      HAL_UART_Transmit(&huart1, (uint8_t *)"OTA Requested... Flashing..\r\n", 29, 100);
+
+      if (receive_update() == 0 && ota_install_staged() == 0) NVIC_SystemReset();
+      clear_ota_flag();
+  }
+  else if (bootloader_is_app_valid() != 0)
   {
       if (ota_install_staged() == 0) NVIC_SystemReset();
-      if (requested) clear_ota_flag();
   }
 
 
+  // CHECK FOR ERRORS
   int err = bootloader_is_app_valid();
 
   if(err != 0)
@@ -131,12 +140,16 @@ int main(void)
 		  HAL_UART_Transmit(&huart1, (uint8_t *)"ERROR!!\r\n", 9, 100);
 		  break;
 	  }
+
+	  // error state
 	  while(1)
 	  {
 		  HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
 		  HAL_Delay(100);
 	  }
   }
+
+
   JumpToApplication();
 
   /* USER CODE END 2 */

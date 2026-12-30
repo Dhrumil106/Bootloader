@@ -16,5 +16,8 @@
 
 #define APP_MAX_SIZE		(208U * 1024U)
 
+#define STAGE_ADDR   0x08040000U
+
+#define STAGE_MAX    (208U * 1024U)
 
 #endif /* INC_FLASH_LAYOUT_H_ */

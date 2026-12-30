@@ -1,0 +1,2 @@
+../Core/Src/bl_uart.c:12:13:send_reply	1
+../Core/Src/bl_uart.c:17:5:receive_update	10
