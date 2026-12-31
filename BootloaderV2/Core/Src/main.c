@@ -21,9 +21,12 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <stdio.h>
 #include "bl_jump.h"
 #include "bl_ota.h"
 #include "bl_uart.h"
+#include "APP_header.h"
+#include "flash_layout.h"
 
 /* USER CODE END Includes */
 
@@ -106,12 +109,19 @@ int main(void)
       if (receive_update() == 0 && ota_install_staged() == 0) NVIC_SystemReset();
       clear_ota_flag();
   }
+
   else if (bootloader_is_app_valid() != 0)
   {
-      if (ota_install_staged() == 0) NVIC_SystemReset();
+      if (ota_install_staged() == 0)
+    	  NVIC_SystemReset();
+
+      while (1)
+      {
+          HAL_UART_Transmit(&huart1, (uint8_t *)"Flashing..\r\n", 12, 100);
+          if (receive_update() == 0 && ota_install_staged() == 0)
+        	  NVIC_SystemReset();
+      }
   }
-
-
   // CHECK FOR ERRORS
   int err = bootloader_is_app_valid();
 
@@ -149,6 +159,10 @@ int main(void)
 	  }
   }
 
+  const app_header_t *hdr = (const app_header_t *)APP_HEADER_START;
+  char msg[40];
+  int n = snprintf(msg, sizeof(msg), "App version: %lu\r\n", (unsigned long)hdr->version);
+  HAL_UART_Transmit(&huart1, (uint8_t *)msg, n, 100);
 
   JumpToApplication();
 
