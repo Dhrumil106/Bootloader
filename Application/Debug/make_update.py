@@ -1,6 +1,11 @@
 import struct
 import subprocess
 import zlib
+import sys                      # put with the other imports
+
+if len(sys.argv) != 2:
+    raise SystemExit("Usage: python make_update.py <version>")
+version = int(sys.argv[1])
 
 # make a raw binary of the app WITHOUT its header
 subprocess.run(["arm-none-eabi-objcopy", "-O", "binary", "-R", ".header",
@@ -22,3 +27,5 @@ with open("update.bin", "wb") as f:
     f.write(header + data)
 
 print("size:", size, "crc:", hex(crc))
+
+print("version:", version)

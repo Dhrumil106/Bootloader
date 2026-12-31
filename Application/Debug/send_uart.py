@@ -1,13 +1,10 @@
 import serial, struct
 import time
-import sys                      # put with the other imports
-
-if len(sys.argv) != 2:
-    raise SystemExit("Usage: python make_update.py <version>")
-version = int(sys.argv[1])
 
 with open("update.bin", "rb") as f:
     update = f.read()
+
+version = struct.unpack_from("<I", update, 16)[0]  # 5th header word
 
 port = serial.Serial("COM4", 115200, timeout=60)
 port.reset_input_buffer()

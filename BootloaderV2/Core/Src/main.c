@@ -99,6 +99,17 @@ int main(void)
   HAL_Delay(100);
   HAL_UART_Transmit(&huart1, (uint8_t*)"Inside Bootloader \r\n", sizeof("Inside Bootloader \r\n") - 1, 100);
 
+  // Force update: KEY held during reset
+  if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET)
+  {
+      while (1)
+      {
+          HAL_UART_Transmit(&huart1, (uint8_t *)"Flashing..\r\n", 12, 100);
+          if (receive_update() == 0 && ota_install_staged() == 0)
+              NVIC_SystemReset();
+      }
+  }
+
   // OTA SEQUENCE
   int requested = (check_ota_request() == 0);
 
@@ -173,8 +184,6 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-	  HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
-	  HAL_Delay(100);
 
     /* USER CODE BEGIN 3 */
   }
@@ -280,6 +289,12 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : PA0 */
+  GPIO_InitStruct.Pin = GPIO_PIN_0;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
